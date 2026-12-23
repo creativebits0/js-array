@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> University – Scholarship Selection</title>
+</head>
+
+<body>
+    <h1> University – Scholarship Selection</h1>
+
+    <script>
+        let students = [
+
+            {name: "Seetha", marks: 95, income: 25000},
+            {name: "Mohammed", marks: 75, income: 30000},
+            {name: "Ahmed", marks: 90, income: 50000},
+            {name: "Raam", marks: 80, income: 40000},
+            {name: "Fathima", marks: 85, income: 85000},
+            {name: "Waseem", marks: 85, income: 35000},
+            {name: "Akram", marks: 85, income: 30000},
+            {name: "Arjun", marks: 60, income: 50000},
+            {name: "Rishi", marks: 60, income: 40000},
+            {name: "Karan", marks: 97, income: 25000}
+        ];
+
+        let selectedStudents = 0;
+        let studentApprovedNames = "";
+        for (let student of students) {
+
+            console.log("Student        : " + student.name);
+            console.log("Marks          : " + student.marks);
+            console.log("Family Income  : Rs. " + student.income);
+
+            if (student.marks >= 80 && student.income <= 40000) {
+
+                console.log("Scholarship Approved");
+
+                studentApprovedNames += "\n      * " + student.name;
+
+                selectedStudents++;
+
+            } else {
+                console.log("Scholarship Rejected");
+
+                if (student.marks < 80) {
+                    console.log("Reason : Students must score at least 80 marks");
+                }
+                if (student.income > 40000) {
+                    console.log("Reason : Family income must be Rs. 40,000 or below.");
+
+                }
+
+            }
+
+            console.log("----------------------------");
+        }
+
+        console.log("Total Selected Students: " + selectedStudents);
+        console.log("Total Selected Students: " + studentApprovedNames);
+    </script>
+</body>
+
+</html>

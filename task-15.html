@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company – Monthly Profit and Loss Analysis</title>
+</head>
+
+<body>
+
+    <h1>Company – Monthly Profit and Loss Analysis</h1>
+    
+    <script>
+        let months = [
+            {month: "January", income: 150000, expenses: 100000},
+            {month: "February", income: 120000, expenses: 140000},
+            {month: "March", income: 180000, expenses: 110000},
+            {month: "April", income: 100000, expenses: 100000},
+            {month: "May", income: 200000, expenses: 120000},
+            {month: "June", income: 160000, expenses: 130000},
+            {month: "July", income: 120000, expenses: 160000},
+            {month: "August", income: 280000, expenses: 210000},
+            {month: "September", income: 300000, expenses: 140000},
+            {month: "October", income: 250000, expenses: 270000},
+            {month: "November", income: 260000, expenses: 260000},
+            {month: "December", income: 340000, expenses: 230000}
+        ];
+
+        let totalIncome = 0;
+        let totalExpenses = 0;
+        let highestProfit = 0;
+        let highestProfitMonth = "";
+        let highestLoss = 0;
+        let highestLossMonth = "";
+
+        for (let month of months) {
+
+            let monthProfit = month.income - month.expenses;
+
+            console.log("Month      : " + month.month);
+            console.log("Income     : Rs. " + month.income);
+            console.log("Expenses   : Rs. " + month.expenses);
+
+            if (monthProfit > 0) {
+
+                console.log("Profit : Rs. " + monthProfit);
+
+            } else if (monthProfit < 0) {
+
+                console.log("Loss   : Rs. " + "(" + -monthProfit + ")");
+
+            } else {
+
+                console.log("Break Even");
+            }
+
+            totalIncome = totalIncome + month.income;
+
+            totalExpenses = totalExpenses + month.expenses;
+
+            if (monthProfit > highestProfit) {
+
+                highestProfit = monthProfit;
+                highestProfitMonth = month.month;
+            }
+            if (monthProfit < highestLoss) {
+
+                highestLoss = monthProfit;
+                highestLossMonth = month.month;
+            }
+
+            console.log("----------------------------");
+        }
+
+        let annualProfit = totalIncome - totalExpenses;
+
+        console.log("Total Income       : Rs. " + totalIncome);
+        console.log("Total Expenses     : Rs. " + totalExpenses);
+
+        if (annualProfit > 0) {
+
+            console.log("Annual Profit  : Rs. " + annualProfit);
+
+        } else if (annualProfit < 0) {
+
+            console.log("Annual Loss    : Rs. " + (-annualProfit));
+
+        } else {
+
+            console.log("Annual Profit  : Break Even");
+        }
+
+        console.log("----------------------------");
+
+        if (highestProfit > 0) {
+
+            console.log("Highest Profit Month: " + highestProfitMonth);
+            console.log("Highest Profit      : Rs. " + highestProfit);
+
+        } else {
+
+            console.log("No Profit Recorded");
+        }
+        console.log("----------------------------");
+
+        if (highestLoss < 0) {
+
+            console.log("Highest Loss Month : " + highestLossMonth);
+            console.log("Highest Loss       : Rs. " + (-highestLoss));
+
+        } else {
+
+            console.log("No Loss Recorded");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management – Examination Eligibility</title>
+</head>
+
+<body>
+
+    <h1>School Management – Examination Eligibility</h1>
+    <script>
+        let students = [
+            {name: "Nadha", attendance: 85, marks: 75},
+            {name: "Nidha", attendance: 70, marks: 60},
+            {name: "Ridha", attendance: 90, marks: 35},
+            {name: "Seetha", attendance: 75, marks: 40},
+            {name: "Radha", attendance: 80, marks: 55}
+        ];
+
+        let eligibleStudents = 0;
+        let notEligibleStudents = 0;
+
+        let eligibleNames = "";
+        let notEligibleNames = "";
+
+        // Student records
+
+        console.log("=== Student Examination Eligibility ===");
+
+        for (let student of students) {
+
+            console.log("Student: " + student.name);
+            console.log("Attendance: " + student.attendance + "%");
+            console.log("Assignment Marks: " + student.marks);
+
+            if (student.attendance >= 75 &&
+                student.marks >= 40) {
+
+                console.log("Eligible for Examination");
+
+                eligibleStudents++;
+                eligibleNames += student.name + "\n";
+
+            } else {
+
+                console.log("Not Eligible for Examination");
+
+                notEligibleStudents++;
+                notEligibleNames += student.name + "\n";
+            }
+
+            console.log("----------------------------");
+        }
+
+
+        // Display eligiblity
+
+        console.log("=== Eligible Students ===");
+        console.log(eligibleNames);
+
+        console.log("=== Not Eligible Students ===");
+        console.log(notEligibleNames);
+
+
+        // Search 
+
+        let searchName = prompt("Enter Student Name to Search:");
+
+        let found = false;
+        let status = "";
+        let reason = "";
+
+        for (let student of students) {
+
+            if (searchName !== null &&
+                student.name.toLowerCase() === searchName.toLowerCase()) {
+
+                found = true;
+
+                displaySearch = "=== Searched Student ===\n" + "Student: " + student.name + "\n Attendance: " + student.attendance + "% \n" + "Assignment Marks: " + student.marks;
+
+                if (student.attendance >= 75 &&
+                    student.marks >= 40) {
+
+                    status = "Status: Eligible for Examination";
+
+                } else {
+
+                    status = "Status: Not Eligible for Examination";
+
+                    if (student.attendance < 75) {
+                        reason = "Reason: Attendance below 75%";
+                    }
+
+                    if (student.marks < 40) {
+                        reason = "Reason: Assignment marks below 40";
+                    }
+                }
+                alert(displaySearch + "\n" + status + "\n" + reason);
+                break;
+            }
+        }
+
+        if (found === false) {
+            console.log("Student Not Found");
+        }
+
+
+        console.log("==========================================");
+
+        console.log("Total Students: " + students.length);
+        console.log("Eligible Students: " + eligibleStudents);
+        console.log("Not Eligible Students: " + notEligibleStudents);
+
+    </script>
+</body>
+
+</html>

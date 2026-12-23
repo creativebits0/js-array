@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> E-Commerce – Product Availability</title>
+</head>
+
+<body>
+
+    <h1> E-Commerce – Product Availability</h1>
+
+    <script>
+        let products = [
+            {id: 1, name: "Handbag", stock: 5},
+            {id: 2, name: "Shoes", stock: 10},
+            {id: 3, name: "Hairclips", stock: 0},
+            {id: 4, name: "Wallhanger", stock: 8},
+            {id: 4, name: "Table Lamp", stock: 8}
+        ];
+
+        let confirmedOrders = 0;
+        let rejectedOrders = 0;
+        let continueOrder = "y";
+
+        // Display available products
+
+        console.log("=== Product List ===");
+
+        for (let product of products) {
+            console.log("Product ID: " + product.id);
+            console.log("Product Name: " + product.name);
+            console.log("Available Stock: " + product.stock);
+
+            console.log("----------------------------");
+        }
+
+        // Place customer orders
+
+        while (continueOrder === "y") {
+
+            let customer = prompt("Enter Customer Name:");
+
+            console.log("=== Available Products ===");
+
+            let productList = " Product List \n";
+
+            for (let product of products) {
+                productList += product.id + ". " + product.name + "\n";
+            }
+
+            let productId = Number(prompt(productList + "\nEnter Product ID:"));
+
+            let quantity = Number(prompt("Enter Required Quantity:"));
+
+            let found = false;
+
+            // Search for the selected product
+
+            for (let product of products) {
+
+                if (product.id === productId) {
+
+                    found = true;
+
+                    console.log("=== Order Details ===");
+                    console.log("Customer: " + customer);
+                    console.log("Product: " + product.name);
+                    console.log("Quantity: " + quantity);
+
+
+                    if (quantity <= 0) {
+
+                        console.log("Invalid Quantity");
+
+                        rejectedOrders++;
+
+                    } else if (product.stock === 0) {
+
+                        console.log("Sorry, the selected Product is not available");
+
+                        rejectedOrders++;
+
+                    } else if (product.stock >= quantity) {
+
+                        console.log("Order Confirmed");
+
+                        product.stock = product.stock - quantity;
+
+                        confirmedOrders++;
+
+                    } else {
+
+                        console.log("Sorry, Your Order is Rejected");
+
+                        rejectedOrders++;
+                    }
+
+                    console.log("Remaining Stock: " + product.stock);
+                    console.log("----------------------------");
+
+                    break;
+                }
+            }
+
+            // Product ID  not exists
+
+            if (found === false) {
+
+                console.log("Product Not Found");
+
+                rejectedOrders++;
+            }
+
+            // Another order
+
+            let answer = prompt("Place another order ? (Y/N):");
+
+            if (answer !== null && answer.toLowerCase() === "y") {
+
+                continueOrder = "y";
+
+            } else {
+
+                continueOrder = "n";
+            }
+        }
+
+
+        console.log("=== Final Product Stock ===");
+
+        for (let product of products) {
+
+            console.log("Product: " + product.name);
+            console.log("Remaining Stock: " + product.stock);
+
+            console.log("----------------------------");
+        }
+
+        // Final order 
+
+        console.log("================================");
+        console.log("Total Confirmed Orders: " + confirmedOrders);
+        console.log("Total Rejected Orders: " + rejectedOrders);
+        console.log("Total Orders: " + (confirmedOrders + rejectedOrders));
+    </script>
+</body>
+
+</html>

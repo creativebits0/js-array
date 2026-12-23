@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management – Room Booking</title>
+</head>
+
+<body>
+
+    <h1>Hotel Management – Room Booking</h1>
+
+    <script>
+        let bookings = [];
+
+        let availableRooms = 10;
+        let confirmedBookings = 0;
+        let rejectedBookings = 0;
+        let continueBooking = "y";
+
+        // Customer booking
+
+        while (continueBooking === "y") {
+
+            let customer = prompt("Enter Customer Name:");
+            let rooms = Number(prompt("Enter Number of Rooms Required:"));
+
+            let bookingStatus;
+
+            console.log("=== Booking Details ===");
+            console.log("Customer           : " + customer);
+            console.log("Requested Rooms    : " + rooms);
+
+
+            if (rooms <= 0) {
+
+                bookingStatus = "Invalid Room Quantity";
+                rejectedBookings++;
+
+            } else if (availableRooms === 0) {
+
+                bookingStatus = "No Rooms Available";
+                rejectedBookings++;
+
+            } else if (availableRooms >= rooms) {
+
+                bookingStatus = "Booking Confirmed";
+
+                availableRooms = availableRooms - rooms;
+
+                confirmedBookings++;
+
+            } else {
+
+                bookingStatus = "Booking Rejected - Insufficient Rooms";
+                rejectedBookings++;
+            }
+
+            // Push booking details
+
+            bookings.push({
+                customer: customer,
+                rooms: rooms,
+                status: bookingStatus
+            });
+
+            console.log("Booking Status     : " + bookingStatus);
+            console.log("Remaining Rooms    : " + availableRooms);
+            console.log("----------------------------");
+
+
+            let answer = prompt("Place another booking? (Y/N):");
+
+            if (answer !== null && answer.toLowerCase() === "y") {
+
+                continueBooking = "y";
+
+            } else {
+
+                continueBooking = "n";
+            }
+        }
+
+
+        // All bookings
+
+        console.log("=== All Booking Details ===");
+
+        for (let booking of bookings) {
+
+            console.log("Customer       : " + booking.customer);
+            console.log("Requested Rooms: " + booking.rooms);
+            console.log("Booking Status : " + booking.status);
+
+            console.log("----------------------------");
+        }
+
+        console.log("========================================");
+
+        console.log("Total Booking Requests : " + bookings.length);
+        console.log("Confirmed Bookings     : " + confirmedBookings);
+        console.log("Rejected Bookings      : " + rejectedBookings);
+        console.log("Available Rooms        : " + availableRooms);
+    </script>
+</body>
+
+</html>

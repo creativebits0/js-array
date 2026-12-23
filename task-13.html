@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Management – Vehicle Entry</title>
+</head>
+
+<body>
+    <h1>Parking Management – Vehicle Entry</h1>
+
+    <script>
+        let vehicles = [];
+
+        let carVanSpaces = 2;
+        let bikeSpaces = 3;
+        let threeWheelSpaces = 2;
+
+        let parkedVehicles = 0;
+        let continueParking = "y";
+
+        while (continueParking === "y") {
+
+            let number = prompt("Enter Vehicle Number (e.g. CAB-1234):");
+
+            let type = prompt("Select Vehicle Type (1-4): \n "
+                + "\n === Vehicle Types ==="
+                + "\n 1. Car"
+                + "\n 2. Van"
+                + "\n 3. Motorbike"
+                + "\n 4. Three-wheeler"
+            );
+
+            let vehicleType = "";
+            let entryAllowed = false;
+
+            if (number === null || number === "") {
+
+                console.log("Invalid Vehicle Number");
+
+            } else if (type === "1" || type === "2") {
+
+                if (type === "1") {
+                    vehicleType = "Car";
+                } else {
+                    vehicleType = "Van";
+                }
+
+                if (carVanSpaces > 0) {
+                    carVanSpaces--;
+                    entryAllowed = true;
+
+                } else {
+                    console.log("Request rejected : Car/Van Parking Full");
+                }
+
+            } else if (type === "3") {
+
+                vehicleType = "Motorbike";
+
+                if (bikeSpaces > 0) {
+                    bikeSpaces--;
+                    entryAllowed = true;
+
+                } else {
+                    console.log("Request rejected : Motorbike Parking Full");
+                }
+
+            } else if (type === "4") {
+
+                vehicleType = "Three-wheeler";
+
+                if (threeWheelSpaces > 0) {
+                    threeWheelSpaces--;
+                    entryAllowed = true;
+
+                } else {
+                    console.log("Request rejected : Three-wheeler Parking Full");
+                }
+
+            } else {
+
+                console.log("Invalid Vehicle Type");
+            }
+
+            if (entryAllowed === true) {
+
+                vehicles.push({
+                    number: number.toUpperCase(),
+                    type: vehicleType
+                });
+
+                parkedVehicles++;
+
+                console.log("Vehicle Entry Allowed");
+                console.log("Vehicle Number: " + number);
+                console.log("Vehicle Type: " + vehicleType);
+            }
+
+            // Remaining space
+
+            console.log("=== Remaining Parking Spaces ===");
+            console.log("Car/Van: " + carVanSpaces);
+            console.log("Motorbike: " + bikeSpaces);
+            console.log("Three-wheeler: " + threeWheelSpaces);
+            console.log("Total Remaining: " +
+                (carVanSpaces + bikeSpaces + threeWheelSpaces));
+
+            console.log("----------------------------");
+
+            let answer = prompt("Park another vehicle? (Y/N):");
+
+            if (answer !== null && answer.toLowerCase() === "y") {
+                continueParking = "y";
+            } else {
+                continueParking = "n";
+            }
+        }
+
+
+        console.log("=============================================");
+
+        for (let vehicle of vehicles) {
+
+            console.log("Vehicle Number     : " + vehicle.number);
+            console.log("Vehicle Type       : " + vehicle.type);
+            console.log("----------------------------");
+        }
+
+        console.log("Total Vehicles Parked  : " + parkedVehicles);
+    </script>
+</body>
+
+</html>

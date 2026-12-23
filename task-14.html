@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support – Technical Issue Priority</title>
+</head>
+
+<body>
+
+    <h1>IT Support – Technical Issue Priority</h1>
+
+    <script>
+        let issues = [
+            {id: 101, priority: 1, hours: 3},
+            {id: 102, priority: 2, hours: 4},
+            {id: 103, priority: 1, hours: 1},
+            {id: 104, priority: 3, hours: 9},
+            {id: 105, priority: 1, hours: 5},
+            {id: 106, priority: 4, hours: 14},
+            {id: 107, priority: 2, hours: 1},
+            {id: 108, priority: 3, hours: 12},
+            {id: 109, priority: 1, hours: 2},
+            {id: 110, priority: 4, hours: 1}
+        ];
+
+        let criticalCount = 0;
+        let delayedCount = 0;
+        let delayedCriticalCount = 0;
+
+        let delayedIssues = "";
+
+        for (let issue of issues) {
+
+            let expectedHours = 0;
+
+            console.log("Issue ID: " + issue.id);
+            console.log("Resolution Time: " + issue.hours + " hours");
+
+            switch (issue.priority) {
+
+                case 1:
+                    console.log("Critical: Immediate Action Required");
+                    expectedHours = 2;
+                    criticalCount++;
+                    break;
+
+                case 2:
+                    console.log("High Priority");
+                    expectedHours = 4;
+                    break;
+
+                case 3:
+                    console.log("Medium Priority");
+                    expectedHours = 6;
+                    break;
+
+                case 4:
+                    console.log("Low Priority");
+                    expectedHours = 12;
+                    break;
+
+                default:
+                    console.log("Invalid Priority");
+            }
+
+            // check expected issue hour & hour passed
+            if (expectedHours > 0) {
+
+                console.log("Expected Time      : " + expectedHours + " hours");
+
+                if (issue.hours > expectedHours) {
+
+                    let delayedHours = issue.hours - expectedHours;
+
+                    console.log("Resolution Delay Warning");
+                    console.log("Delayed By     : " + delayedHours + " hours");
+
+                    delayedCount++;
+
+                    delayedIssues += issue.id +" - priority level "+ issue.priority + " \n";
+
+                    if (issue.priority === 1) {
+                        delayedCriticalCount++;
+                    }
+
+                } else {
+
+                    console.log("Within Expected Resolution Time");
+                }
+            }
+
+            console.log("----------------------------");
+        }
+
+        console.log("=== Delayed Issues ===");
+
+        if (delayedCount === 0) {
+            console.log("No delayed issues.");
+        } else {
+            console.log(delayedIssues);
+        }
+
+        console.log("==================================");
+        console.log("Total Issues           : " + issues.length);
+        console.log("Total Critical Issues  : " + criticalCount);
+        console.log("Total Delayed Issues   : " + delayedCount);
+        console.log("Delayed Critical Issues: " + delayedCriticalCount);
+    </script>
+
+</body>
+
+</html>

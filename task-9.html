@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Network – Data Usage Monitoring</title>
+</head>
+
+<body>
+
+    <h1>Mobile Network – Data Usage Monitoring</h1>
+    <script>
+        let customers = [
+            {name: "Madhu", usage: 3},
+            {name: "Nazee", usage: 7},
+            {name: "Sham", usage: 10},
+            {name: "Radhi", usage: 12},
+            {name: "Jane", usage: 5}
+        ];
+
+        let limitReachedCount = 0;
+        let totalUsage = 0;
+
+        for (let customer of customers) {
+
+            let usage = customer.usage;
+
+            console.log("Customer       : " + customer.name);
+            console.log("Data Usage     : " + usage + " GB");
+
+            if (usage < 5) {
+
+                console.log("Low Usage");
+
+            } else if (usage < 10) {
+
+                console.log("Normal Usage");
+
+            } else {
+
+                console.log("Data Limit Reached");
+                limitReachedCount++;
+            }
+
+            totalUsage = totalUsage + usage;
+
+            console.log("----------------------------");
+        }
+
+        console.log("Customers Reached Limit    : " + limitReachedCount);
+        console.log("Total Data Consumed        : " + totalUsage + " GB");
+    </script>
+</body>
+
+</html>

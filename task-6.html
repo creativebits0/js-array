@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company – Employee Salary Processing</title>
+</head>
+
+<body>
+
+    <h1>Company – Employee Salary Processing</h1>
+    <script>
+        let employees = [
+            {name: "Farha", score: 95, salary: 80000},
+            {name: "Jeevan", score: 75, salary: 60000},
+            {name: "Deen", score: 55, salary: 50000},
+            {name: "Madhu", score: 40, salary: 45000},
+            {name: "Yashu", score: 90, salary: 70000}
+        ];
+
+        let totalSalary = 0;
+        let employeeDetails = "";
+        let employeeList = "";
+
+        for (let employee of employees) {
+
+            employeeDetails = employee.name + "\n" + employee.score + "\n" + employee.salary + "\n------------------------\n";
+
+            let incrementRate = 0;
+
+            if (employee.score >= 90) {
+
+                incrementRate = 15;
+                employee.incrementRate = incrementRate;
+
+            } else if (employee.score >= 70) {
+
+                incrementRate = 10;
+                employee.incrementRate = incrementRate;
+
+
+            } else if (employee.score >= 50) {
+
+                incrementRate = 5;
+                employee.incrementRate = incrementRate;
+
+
+            } else {
+
+                incrementRate = 0;
+                employee.incrementRate = incrementRate;
+
+            }
+
+            employeeList += employeeDetails;
+
+
+            let increment = employee.salary * incrementRate / 100;
+            employee.increment = increment;
+
+
+            let updatedSalary = employee.salary + increment;
+            employee.updatedSalary = updatedSalary;
+
+            totalSalary = totalSalary + updatedSalary;
+            employee.totalSalary = totalSalary;
+
+            console.log("Employee: " + employee.name);
+            console.log("Performance Score: " + employee.score);
+            console.log("Old Salary: Rs. " + employee.salary);
+            console.log("Increment: Rs. " + increment);
+            console.log("Updated Salary: Rs. " + updatedSalary);
+            console.log("----------------------------");
+        }
+        alert(employeeList);
+
+
+        // Search Employee
+
+        let searchName = prompt("Enter Employee Name to Search:");
+
+        let found = false;
+        let status = "";
+
+        for (let employee of employees) {
+
+            if (searchName !== null &&
+                employee.name.toLowerCase() === searchName.toLowerCase()) {
+
+                found = true;
+
+                if (employee.incrementRate > 0) {
+
+                    status = "Salary Increment Received";
+
+                } else {
+
+                    status = "No Salary Increment";
+                }
+
+                let displaySearch =
+                    "=== Searched Employee ===\n" +
+                    "Employee: " + employee.name + "\n" +
+                    "Performance Score: " + employee.score + "\n" +
+                    "Salary Before Increment: Rs. " + employee.salary + "\n" +
+                    "Increment Rate: " + employee.incrementRate + "%\n" +
+                    "Increment Amount: Rs. " + employee.increment + "\n" +
+                    "Salary After Increment: Rs. " + employee.updatedSalary + "\n" +
+                    "Status: " + status;
+
+                alert(displaySearch);
+
+                console.log(displaySearch);
+
+                break;
+            }
+        }
+
+        if (found === false) {
+
+            alert("Employee Not Found");
+            console.log("Employee Not Found");
+        }
+
+        console.log("Total Salary Expenditure: Rs. " + totalSalary);
+    </script>
+
+</body>
+
+</html>

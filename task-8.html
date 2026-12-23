@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant – Food Order Processing</title>
+</head>
+
+<body>
+
+    <h1>Restaurant – Food Order Processing</h1>
+    <script>
+        let foods = 
+        [
+            {id: 1, name: "Friedrice", qty: 20},
+            {id: 2, name: "Naan", qty: 10},
+            {id: 3, name: "Sandwich", qty: 0}
+        ];
+
+        let confirmedOrders = 0;
+        let rejectedOrders = 0;
+        let continueOrder = "y";
+
+        // Display available food
+
+        console.log("=== Menu List ===");
+
+        for (let food of foods) {
+            console.log("food ID: " + food.id);
+            console.log("food Name: " + food.name);
+            console.log("Available Qty: " + food.qty);
+
+            console.log("----------------------------");
+        }
+
+        // Place customer orders
+
+        while (continueOrder === "y") {
+
+            let customer = prompt("Enter Customer Name:");
+
+            console.log("=== Available foods ===");
+
+            let foodList = " food List \n";
+
+            for (let food of foods) {
+                foodList += food.id + ". " + food.name + "\n";
+            }
+
+            let foodId = Number(prompt(foodList + "\nEnter food ID:"));
+
+            let quantity = Number(prompt("Enter Required Quantity:"));
+
+            let found = false;
+
+            // Search for the selected food
+
+            for (let food of foods) {
+
+                if (food.id === foodId) {
+
+                    found = true;
+
+                    console.log("=== Order Details ===");
+                    console.log("Customer: " + customer);
+                    console.log("food: " + food.name);
+                    console.log("Quantity: " + quantity);
+
+
+                    if (quantity <= 0) {
+
+                        console.log("Invalid Quantity");
+
+                        rejectedOrders++;
+
+                    } else if (food.qty === 0) {
+
+                        console.log("Sorry, the selected food is not available");
+
+                        rejectedOrders++;
+
+                    } else if (food.qty >= quantity) {
+
+                        console.log("Order Confirmed");
+
+                        food.qty = food.qty - quantity;
+
+                        confirmedOrders++;
+
+                    } else {
+
+                        console.log("Sorry, Your Order is Rejected");
+
+                        rejectedOrders++;
+                    }
+
+                    console.log("Remaining qty: " + food.qty);
+                    console.log("----------------------------");
+
+                    break;
+                }
+            }
+
+            // food ID  not exists
+
+            if (found === false) {
+
+                console.log("food Not Found");
+
+                rejectedOrders++;
+            }
+
+            // Another order
+
+            let answer = prompt("Place another order? (Y/N):");
+
+            if (answer !== null && answer.toLowerCase() === "y") {
+
+                continueOrder = "y";
+
+            } else {
+
+                continueOrder = "n";
+            }
+        }
+
+
+        console.log("=== Final food qty ===");
+
+        for (let food of foods) {
+
+            console.log("food: " + food.name);
+            console.log("Remaining qty: " + food.qty);
+
+            console.log("----------------------------");
+        }
+
+        // Final order 
+
+        console.log("===========================================");
+        console.log("Total Confirmed Orders: " + confirmedOrders);
+        console.log("Total Rejected Orders: " + rejectedOrders);
+        console.log("Total Orders: " + (confirmedOrders + rejectedOrders));
+    </script>
+</body>
+
+</html>

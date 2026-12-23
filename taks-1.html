@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping – Order Cancellation</title>
+</head>
+
+<body>
+
+    <h1>Online Shopping – Order Cancellation</h1>
+    <script>
+        let orders = [
+            {id: 1001, customer: "Fathima", status: "Pending"},
+            {id: 1002, customer: "Mohammed", status: "Processing"},
+            {id: 1003, customer: "Ahmed", status: "Shipped"},
+            {id: 1004, customer: "Saraswathi", status: "Delivered"},
+            {id: 1005, customer: "Vishwa", status: "Cancelled"},
+            {id: 1006, customer: "Shabnam", status: "Cancelled"},
+            {id: 1007, customer: "Shums", status: "Pending"},
+            {id: 1008, customer: "Nishanth", status: "Delivered"},
+            {id: 1009, customer: "Rizvi", status: "Shipped"},
+            {id: 1010, customer: "Vasanth", status: "Processing"}
+        ];
+
+        let cancellationStatus;
+        let eligibleOrdersForCancellation = 0;
+
+        console.log("Order ID    Customer     Status      Cancellation Status");
+
+        for (let order of orders) {
+            if (order.status === "Pending" || order.status === "Processing") {
+                cancellationStatus = "Can be cancelled";
+                eligibleOrdersForCancellation++;
+            } else if (order.status === "Shipped" || order.status === "Delivered") {
+                cancellationStatus = "Cannot be cancelled";
+            } else if (order.status === "Cancelled") {
+                cancellationStatus = "Already cancelled";
+            }
+
+            console.log(order.id + "        " + order.customer + "        " + order.status + "        " + cancellationStatus);
+        }
+        console.log("============================================");
+
+        // Input to search order id
+        let inputId = prompt("Enter Order ID to check (1001 - 1010):");
+        let searchId = Number(inputId);
+        let foundOrder = null;
+
+        for (let order of orders) {
+            if (order.id === searchId) {
+                foundOrder = order;
+                break;
+            }
+        }
+
+        if (foundOrder !== null) {
+            console.log("=== Searched Order ID ===");
+            console.log("Order ID: " + foundOrder.id);
+            console.log("Customer: " + foundOrder.customer);
+            console.log("Status: " + foundOrder.status);
+            console.log("==============================");
+
+            if (foundOrder.status === "Pending" || foundOrder.status === "Processing") {
+                console.log("Result: Order can be cancelled.");
+                let confirmCancel = prompt("Cancel order " + foundOrder.id + "? Type 'y' to confirm:");
+
+                if (confirmCancel !== null && confirmCancel.trim().toLowerCase() === "y") {
+                    foundOrder.status = "Cancelled";
+                    console.log("Updated Status: Cancelled");
+                } else {
+                    console.log("No changes occurred.");
+                }
+            } else if (foundOrder.status === "Shipped" || foundOrder.status === "Delivered") {
+                console.log("Result: Order cannot be cancelled.");
+            } else if (foundOrder.status === "Cancelled") {
+                console.log("Result: Order is already cancelled.");
+            }
+            console.log("----------------------------");
+        } else {
+            console.log("Order ID " + inputId + " not found.");
+            console.log("----------------------------");
+        }
+
+        // Display all orders and find eligible cancellations
+        eligibleOrdersForCancellation = 0;
+
+        for (let order of orders) {
+            console.log("Order ID: " + order.id);
+            console.log("Customer: " + order.customer);
+            console.log("Status: " + order.status);
+
+            if (order.status === "Pending" || order.status === "Processing") {
+                console.log("Order can be cancelled");
+                eligibleOrdersForCancellation++;
+            } else if (order.status === "Shipped" || order.status === "Delivered") {
+                console.log("Order cannot be cancelled");
+            } else if (order.status === "Cancelled") {
+                console.log("Order is already cancelled");
+            }
+
+            console.log("----------------------------");
+        }
+
+        console.log("Eligible Orders to be Cancelled: " + eligibleOrdersForCancellation);
+    </script>
+</body>
+
+</html>

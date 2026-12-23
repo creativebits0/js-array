@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking System – Suspicious Transaction Detection</title>
+</head>
+
+<body>
+
+    <h1>Banking System – Suspicious Transaction Detection</h1>
+    <script>
+        let transactions = [
+            {customer: "Fathima", amount: 75000},
+            {customer: "Mohammed", amount: 25000},
+            {customer: "Ayesha", amount: 5000},
+            {customer: "Zameera", amount: 50000},
+            {customer: "Kaanthi", amount: 10000}
+        ];
+
+
+        let highRiskCount = 0;
+        let totalAmount = 0;
+
+        for (let transaction of transactions) {
+
+            let amount = transaction.amount;
+
+            console.log("Customer: " + transaction.customer);
+            console.log("Amount: Rs. " + amount);
+
+            if (amount > 50000) {
+
+                console.log("High Risk Transaction");
+                highRiskCount++;
+
+            } else if (amount >= 10000 && amount <= 50000) {
+
+                console.log("Needs Verification");
+
+            } else {
+
+                console.log("Normal Transaction");
+            }
+
+            totalAmount = totalAmount + amount;
+
+            console.log("----------------------------");
+        }
+
+        console.log("High Risk Transactions: " + highRiskCount);
+        console.log("Total Transaction Amount: Rs. " + totalAmount);
+
+        // add new using prompt 
+
+        let newCustomer = prompt("Enter customer name:");
+        let newAmount = Number(prompt("Enter amount (Rs.):"));
+        if (newCustomer && Number(newAmount) && newAmount > 0) {
+            transactions.push(
+                {customer: newCustomer, amount: newAmount}
+            );
+        }
+
+        // Recalculating
+        highRiskCount = 0;
+        totalAmount = 0;
+
+        console.log("");
+        console.log("===  Transaction Updated ===");
+
+        for (let transaction of transactions) {
+            let amount = transaction.amount;
+
+            console.log("Customer: " + transaction.customer);
+            console.log("Amount: Rs. " + amount);
+
+            if (amount > 50000) {
+                console.log("High Risk Transaction");
+                highRiskCount++;
+            } else if (amount >= 10000 && amount <= 50000) {
+                console.log("Needs Verification");
+            } else {
+                console.log("Normal Transaction");
+            }
+
+            totalAmount = totalAmount + amount;
+            console.log("----------------------------");
+        }
+
+        console.log("High Risk Transactions: " + highRiskCount);
+        console.log("Total Transaction Amount: Rs. " + totalAmount);
+    </script>
+</body>
+
+</html>

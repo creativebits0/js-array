@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Company – Late Delivery Detection</title>
+</head>
+
+<body>
+    <h1>Delivery Company – Late Delivery Detection</h1>
+    <script>
+        let deliveries = [
+            {id: 1001, expected: 8, actual: 12},
+            {id: 1002, expected: 14, actual: 14},
+            {id: 1003, expected: 16, actual: 15},
+            {id: 1004, expected: 9, actual: 14},
+            {id: 1005, expected: 12, actual: 13}
+        ];
+
+        let lateCount = 0;
+        let longestDelay = 0;
+        let delayedDeliveryId = 0;
+
+        for (let delivery of deliveries) {
+
+            console.log("Delivery ID: " + delivery.id);
+
+            if (delivery.actual > delivery.expected) {
+
+                console.log("Late Delivery");
+
+                let delay = delivery.actual - delivery.expected;
+
+                console.log("Delay: " + delay + " days");
+
+                lateCount++;
+
+                if (delay > longestDelay) {
+
+                    longestDelay = delay;
+                    delayedDeliveryId = delivery.id;
+                }
+
+            } else if (delivery.actual == delivery.expected) {
+
+                console.log("Delivered On Time");
+
+            } else {
+
+                console.log("Early Delivery");
+            }
+
+            console.log("----------------------------");
+        }
+
+        console.log("Total Late Deliveries: " + lateCount);
+
+        if (lateCount > 0) {
+
+            console.log("Longest Delay: " + longestDelay + " days");
+            console.log("Delivery ID: " + delayedDeliveryId);
+
+        } else {
+
+            console.log("No Late Deliveries");
+        }
+    </script>
+</body>
+
+</html>

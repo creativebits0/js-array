@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Hospital – Emergency Patient Management</title>
+</head>
+
+<body>
+
+    <h1> Hospital – Emergency Patient Management</h1>
+    <script>
+        let patients = [
+            {name: "Nadha", level: 1},
+            {name: "Vidha", level: 2},
+            {name: "Ridha", level: 3},
+            {name: "Saman", level: 1},
+            {name: "Paaru", level: 4}
+        ];
+
+        let criticalCount = 0;
+        let priorityStatus;
+
+
+        for (let patient of patients) {
+
+            switch (patient.level) {
+
+                case 1:
+                    priorityStatus = "Critical Emergency";
+                    criticalCount++;
+                    break;
+
+                case 2:
+                    priorityStatus = "High Priority";
+                    break;
+
+                case 3:
+                    priorityStatus = "Normal Priority";
+                    break;
+
+                case 4:
+                    priorityStatus = "Low Priority";
+                    break;
+
+                default:
+                    priorityStatus = "Invalid Level";
+            }
+
+            console.log("Patient Name: " + patient.name);
+            console.log("Priority Level: " + patient.level);
+            console.log("Priority Status: " + priorityStatus);
+
+            console.log("----------------------------");
+        }
+
+        console.log("Immediate Emergency Patients: " + criticalCount);
+
+
+        // Search for a patient
+
+        let searchName = prompt("Enter patient name to search:");
+
+        let found = false;
+
+        for (let patient of patients) {
+
+            if (searchName !== null &&
+                patient.name.toLowerCase() === searchName.toLowerCase()) {
+
+                found = true;
+
+                console.log("=== Searched Patient ===");
+                console.log("Patient Name: " + patient.name);
+                console.log("Priority Level: " + patient.level);
+
+                switch (patient.level) {
+
+                    case 1:
+                        console.log("Priority Status: Critical Emergency");
+                        console.log("Immediate treatment required.");
+                        break;
+
+                    case 2:
+                        console.log("Priority Status: High Priority");
+                        break;
+
+                    case 3:
+                        console.log("Priority Status: Normal Priority");
+                        break;
+
+                    case 4:
+                        console.log("Priority Status: Low Priority");
+                        break;
+
+                    default:
+                        console.log("Invalid Priority Level");
+                }
+
+                console.log("----------------------------");
+
+
+                let update = prompt("Update priority level? Type Y or N:");
+
+                if (update !== null && update.toLowerCase() === "y") {
+
+                    let newLevel = Number(prompt("Enter new priority level (1-4):"));
+
+                    if (newLevel === 1 || newLevel === 2 || newLevel === 3 || newLevel === 4) {
+
+                        patient.level = newLevel;
+
+                        console.log("Priority level updated successfully.");
+
+                    } else {
+
+                        console.log("Invalid Priority Level.");
+                    }
+
+                } else {
+
+                    console.log("No changes occurred.");
+                }
+                break;
+            }
+        }
+
+        criticalCount = 0;
+
+        for (let patient of patients) {
+
+            switch (patient.level) {
+
+                case 1:
+                    priorityStatus = "Critical Emergency";
+                    criticalCount++;
+                    break;
+
+                case 2:
+                    priorityStatus = "High Priority";
+                    break;
+
+                case 3:
+                    priorityStatus = "Normal Priority";
+                    break;
+
+                case 4:
+                    priorityStatus = "Low Priority";
+                    break;
+
+                default:
+                    priorityStatus = "Invalid Level";
+            }
+
+            console.log("Patient Name: " + patient.name);
+            console.log("Priority Level: " + patient.level);
+            console.log("Priority Status: " + priorityStatus);
+
+            console.log("----------------------------");
+        }
+
+        console.log("Immediate Emergency Patients: " + criticalCount);
+
+
+
+        // Critical emergency patients Details
+
+        console.log("=== Critical Emergency Patients ===");
+
+        for (let patient of patients) {
+
+            if (patient.level === 1) {
+                console.log("Patient: " + patient.name);
+                console.log("Immediate treatment required.");
+                console.log("----------------------------");
+            }
+        }
+
+
+        
+
+        console.log("========================================");
+        console.log("Total Patients: " + patients.length);
+        console.log("Critical Emergency Patients: " + criticalCount);
+    </script>
+</body>
+
+</html>
